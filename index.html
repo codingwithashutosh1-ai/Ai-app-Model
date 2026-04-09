@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Neon Video AI Chat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body class="theme-dark">
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+
+    <div class="app-shell">
+      <aside class="sidebar glass-card floating">
+        <div class="brand">
+          <div class="brand-dot"></div>
+          <div>
+            <h1>Neon AI</h1>
+            <p>Video-to-Text Assistant</p>
+          </div>
+        </div>
+        <button id="logoutBtn" class="btn logout-btn">Logout</button>
+
+        <section class="panel">
+          <h2>Upload & Source</h2>
+          <label class="btn upload-btn">
+            <input id="fileInput" type="file" accept="audio/*,video/*" hidden />
+            Upload Video/Audio
+          </label>
+          <div class="youtube-wrap">
+            <input id="youtubeInput" type="text" placeholder="Paste YouTube link..." />
+            <button id="youtubeBtn" class="btn">Add</button>
+          </div>
+          <div id="dropzone" class="dropzone">
+            Drag & drop media here
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>History</h2>
+          <div id="historyList" class="history-list"></div>
+        </section>
+
+        <section class="panel">
+          <h2>Settings</h2>
+          <div class="setting-row">
+            <label for="themeSelect">Theme</label>
+            <select id="themeSelect">
+              <option value="dark">Dark</option>
+              <option value="light">Light</option>
+              <option value="neon">Neon</option>
+            </select>
+          </div>
+          <div class="setting-row">
+            <label for="languageSelect">Language</label>
+            <select id="languageSelect">
+              <option value="en">English</option>
+              <option value="hi">Hindi</option>
+              <option value="es">Spanish</option>
+              <option value="fr">French</option>
+            </select>
+          </div>
+          <div class="setting-row setting-toggle">
+            <label for="animationToggle">Animations</label>
+            <input id="animationToggle" type="checkbox" checked />
+          </div>
+        </section>
+      </aside>
+
+      <main class="main">
+        <section class="chat-card glass-card">
+          <header class="chat-header">
+            <div>
+              <h2>AI Conversation</h2>
+              <p>Futuristic chat workspace for transcript intelligence</p>
+            </div>
+            <div id="statusChip" class="status-chip">Ready</div>
+          </header>
+
+          <div id="chatArea" class="chat-area"></div>
+        </section>
+
+        <section id="insightsCard" class="insights-card glass-card hidden">
+          <div class="insight-grid">
+            <article>
+              <h3>Transcript</h3>
+              <p id="transcriptText"></p>
+            </article>
+            <article>
+              <h3>Notes</h3>
+              <p id="notesText"></p>
+            </article>
+            <article>
+              <h3>Key Points</h3>
+              <ul id="keyPointsList"></ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="input-bar glass-card">
+          <div class="rainbow-border">
+            <input id="messageInput" type="text" placeholder="Ask AI about your transcript..." />
+          </div>
+          <button id="sendBtn" class="btn send-btn">Send</button>
+        </section>
+      </main>
+    </div>
+
+    <template id="messageTemplate">
+      <article class="message">
+        <div class="bubble-wrap">
+          <div class="bubble-content"></div>
+          <button class="menu-toggle" aria-label="Message actions">⋯</button>
+          <div class="message-menu">
+            <button data-action="copy">Copy</button>
+            <button data-action="delete">Delete</button>
+            <button data-action="share">Share</button>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
+

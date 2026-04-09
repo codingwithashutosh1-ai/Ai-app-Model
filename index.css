@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  color: rgba(255, 255, 255, 0.92);
+  background: radial-gradient(1200px 900px at 10% 10%, rgba(99, 102, 241, 0.35), transparent 55%),
+    radial-gradient(1000px 700px at 85% 20%, rgba(34, 211, 238, 0.28), transparent 45%),
+    radial-gradient(900px 700px at 40% 95%, rgba(236, 72, 153, 0.2), transparent 55%),
+    linear-gradient(180deg, #070913 0%, #050713 100%);
+  overflow-x: hidden;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.gradient-frame {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.gradient-frame::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  background: conic-gradient(
+    from 180deg,
+    rgba(34, 211, 238, 0.9),
+    rgba(99, 102, 241, 0.9),
+    rgba(236, 72, 153, 0.85),
+    rgba(34, 211, 238, 0.9)
+  );
+  animation: spin 4.5s linear infinite;
+  filter: blur(0px);
+  opacity: 0.75;
+  z-index: 0;
+}
+
+.gradient-frame > * {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.neon-border {
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  box-shadow: 0 0 0 rgba(34, 211, 238, 0.0);
+  transition: box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.neon-border:hover {
+  border-color: rgba(34, 211, 238, 0.7);
+  box-shadow: 0 0 22px rgba(34, 211, 238, 0.35);
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+
